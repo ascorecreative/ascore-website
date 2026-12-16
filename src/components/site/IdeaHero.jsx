@@ -97,7 +97,7 @@ export default function IdeaHero({ reducedMotion, onOpenService }) {
   const phase = Math.min(2, Math.floor(progress * 3))
   return <section className={`idea-hero${reducedMotion ? ' is-reduced-motion' : ''}${visible&&!reducedMotion&&progress>.16&&progress<.79?' is-exploded':''}`} id="home" data-theme={progress>.94?'light':'dark'} ref={section} style={{ '--idea-progress': progress, '--video-progress': videoProgress, '--idea-spread': progress<.45?progress/.45:Math.max(0,1-(progress-.45)/.55) }}>
     <div className="idea-stage" ref={stage}>
-      <div className="idea-topline"><span>Dubai based creative and digital agency</span><span>UAE / India / Worldwide</span></div>
+      <div className="idea-topline"><span>UAE creative and digital agency</span><span>UAE / India / Worldwide</span></div>
       <svg className="idea-flow" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ascore-flow-color"><stop stopColor="#68adaf"/><stop offset=".55" stopColor="#2b7de9"/><stop offset="1" stopColor="#304485"/></linearGradient></defs><g fill="none" stroke="url(#ascore-flow-color)" strokeWidth=".8"><path d="M-140 680 C220 180 760 1040 1560 180"/><path d="M-120 150 C400 780 780 -220 1580 650"/><path d="M80 -120 C1150 300 220 850 1320 1040"/></g><g className="idea-particles" fill="#6abfc1">{particles.map((point,index)=><circle key={index} cx="720" cy="450" r={point.radius} style={{'--dot-x':`${point.x}px`,'--dot-y':`${point.y}px`}}/>)}</g><g className="idea-flow-points" fill="#68adaf"><circle cx="280" cy="200" r="3"/><circle cx="1160" cy="660" r="4"/><circle cx="710" cy="790" r="2"/></g></svg>
       <div className="idea-art" aria-hidden="true">
         <div className="idea-orbit idea-orbit-outer" /><div className="idea-orbit idea-orbit-inner" />
@@ -112,7 +112,7 @@ export default function IdeaHero({ reducedMotion, onOpenService }) {
         <h1>Ideas with <em>dimension.</em></h1>
       </div>
       <div className="idea-support" inert={progress>.22?true:undefined}>
-        <p className="idea-description">From a spark of possibility to a brand that moves people. We bring strategy, design and technology into focus.</p>
+        <p className="idea-description">Ascore Creative builds brand identities, websites and digital campaigns for businesses across the UAE.</p>
         <div className="idea-actions"><a href="/contact/" className="idea-primary">Let’s shape your next idea <ArrowUpRight size={18} /></a><a href="/about/" className="idea-explore">Explore the studio <ArrowDown size={16} /></a></div>
       </div>
       <div className="idea-footer">
