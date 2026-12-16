@@ -15,14 +15,20 @@ export function createWebServer({portal,dist=resolve('dist')}){
  const root=resolve(dist)
  return createServer(async(req,res)=>{
   try{
-   const pathname=new URL(req.url,'http://local.invalid').pathname
+   const {pathname,search}=new URL(req.url,'http://local.invalid')
    if(pathname==='/api'||pathname.startsWith('/api/')){portal.server.emit('request',req,res);return}
    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'});res.end();return}
+   // Indexed spam from the former PHP front controller. Leave real query parameters intact.
+   if((pathname==='/'||pathname==='/index.html') && /^\?(?:items|cateitems)(?:\/|%2f)/i.test(search)){
+    res.writeHead(410,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'})
+    res.end('Gone')
+    return
+   }
    // Normalize public HTML only. API, portal, checkout and assets retain their URLs.
    const pagePath=pathname.replace(/\/index[.]html$/, '/').replace(/\/?$/, '/')
    if(publicPaths.has(pagePath) &&
       (pathname!==pagePath||req.headers.host==='www.ascore.ae')){
-    res.writeHead(301,{Location:SITE_URL+pagePath+new URL(req.url,'http://local.invalid').search})
+    res.writeHead(301,{Location:SITE_URL+pagePath+search})
     res.end()
     return
    }

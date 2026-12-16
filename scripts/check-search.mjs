@@ -7,6 +7,15 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const base='http://127.0.0.1:'+server.address().port
 const origin=process.argv.includes('--live')?SITE_URL:base
 try{
+ for(const query of ['?items/64709973112414906812.sthml','?cateitems/fiswhhi','?items%2F123.sthml']){
+  const retired=await fetch(origin+'/'+query)
+  assert.equal(retired.status,410,query)
+ }
+ for(const query of ['?utm_source=test','?items=2','?gclid=test','']){
+  const page=await fetch(origin+'/'+query)
+  assert.equal(page.status,200,query)
+  assert.match(await page.text(),/<title>Ascore Creative [|] Branding/)
+ }
  const xml=await (await fetch(origin+'/sitemap.xml')).text()
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
  assert.deepEqual(urls.sort(),[...publicRoutes.map(p=>p.path),'/courses/','/courses/meta-ads/','/courses/practical-ai/'].map(p=>SITE_URL+p).sort())
